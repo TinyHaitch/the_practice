@@ -12,6 +12,7 @@ print("=" * 8)
 smaller_than_5 = True
 for num in nums:
     if num < 5:
+        smaller_than_5 = False
         print("some number are less than 5")
         break
     else:
