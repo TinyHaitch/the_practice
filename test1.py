@@ -23,8 +23,7 @@ for score in scores:
     elif score < 50:
         under_50 += 1
 
-print(over_50)
-print(under_50)
+print(f"{over_50} are over 50 and {under_50} are under 50")
 
 
 print("=" * 20)
@@ -32,10 +31,10 @@ print("Find the first score below 50 and print its position in the list")
 print("=" * 20)
 position_counts = 0
 for score in scores:
-    position_counts += 1
     if score < 50:
         print(f"{score} is in position {position_counts} and its less than 50")
         break
+    position_counts += 1
 else:
     print("no fails")
 
