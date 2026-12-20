@@ -1,6 +1,6 @@
 records = [
     ["Ada", 72, "math"],
-    ["Bayo", 45, "physics"],
+    ["Bayo", 85, "physics"],
     ["Chidi", 88, "math"],
     ["Dami", 45, "chemistry"],
     ["Emeka", 91, "physics"],
@@ -70,3 +70,13 @@ percentage_fail = (fail_counter / total_student) * 100
 
 print(f"the total % of student that pass is {percentage_pass}")
 print(f"the total % of student that failed is {percentage_fail}")
+
+# Print first student that failed
+position = 0
+for record in records:
+    if record[1] < 50:
+        print(record[0], "is the first student that failed at position", position)
+        break
+    position += 1
+else:
+    print("No student failed")
