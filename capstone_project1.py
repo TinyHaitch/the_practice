@@ -8,7 +8,6 @@ records = [
     ["Gbenga", 88, "chemistry"],
     ["Halima", 67, "physics"],
 ]
-
 # Print the top student's name and score, and the bottom student's name and score
 heighest_student = records[0][1]
 lowest_student = records[0][1]
@@ -80,3 +79,22 @@ for record in records:
     position += 1
 else:
     print("No student failed")
+
+# did every math student pass?
+for record in records:
+    if record[2] == "math" and record[1] < 50:
+        print("Not all student pass", "first student to fail is", record[0])
+        break
+else:
+    print("All math students passed")
+
+# 5. Print the average score for math students only.
+student_grade = 0
+math_total = 0
+for record in records:
+    if record[2] == "math":
+        student_grade += record[1]
+        math_total += 1
+
+if math_total > 0:
+    print("Math average:", student_grade / math_total)
