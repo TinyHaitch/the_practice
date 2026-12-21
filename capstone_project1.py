@@ -98,3 +98,36 @@ for record in records:
 
 if math_total > 0:
     print("Math average:", student_grade / math_total)
+
+# second-highest score and name in one loop
+student_with_best_score_name = ""
+student_with_best_score = 0
+runner_up_student_name = ""
+runner_up_student_score = 0
+for record in records:
+    # lets initiate name and score
+    name = record[0]
+    score = record[1]
+    # here we've set the name and score
+    if record[2] == "math" and score > student_with_best_score:
+        # the starting score is 0 for the first pass
+        runner_up_student_score = student_with_best_score
+        runner_up_student_name = student_with_best_score_name
+
+        student_with_best_score = score
+        student_with_best_score_name = name
+
+    elif record[2] == "math" and score > runner_up_student_score:
+        # so here it didnt meet the best student and we are checking if it meets the current runner up
+        runner_up_student_score = score
+        runner_up_student_name = name
+
+print(runner_up_student_name, "is the runner up with", runner_up_student_score)
+
+'''
+Exercise 7: find the student with the longest name.
+
+You may use len() for this one. Counting letters by hand needs a loop inside a loop, which we haven't covered yet.
+Gbenga and Halima both have 6 letters. Print the first one found: Gbenga.
+Then change one character in your if so it prints Halima instead.
+'''
