@@ -131,4 +131,9 @@ You may use len() for this one. Counting letters by hand needs a loop inside a l
 Gbenga and Halima both have 6 letters. Print the first one found: Gbenga.
 Then change one character in your if so it prints Halima instead.
 '''
-longest_name = ""
+longest_name = records[0][0]
+for record in records:
+    if len(record[0]) > len(longest_name):
+        longest_name = record[0]
+
+print(longest_name, "is the longest name")
