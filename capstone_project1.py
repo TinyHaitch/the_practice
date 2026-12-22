@@ -137,3 +137,18 @@ for record in records:
         longest_name = record[0]
 
 print(longest_name, "is the longest name")
+
+longest_name = ""
+longest_count = 0
+
+for record in records:
+    name = record[0]
+
+    count_letter = 0
+    for letter in name:
+        count_letter += 1
+
+    if count_letter > longest_count:
+        longest_count = count_letter
+        longest_name = name
+print(longest_name)
