@@ -152,3 +152,19 @@ for record in records:
         longest_count = count_letter
         longest_name = name
 print(longest_name)
+
+
+best_score = 0
+best_name = ""
+
+for record in records:
+    if record[1] > best_score:
+        best_score = record[1]
+        best_name = record[0]
+
+print(best_name, best_score)
+
+# CLASS REPORT
+print("##" * 20)
+print(f"{"*"*13} CLASS REPORT {"*"*13}")
+print("##" * 20)
