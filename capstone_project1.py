@@ -168,3 +168,58 @@ print(best_name, best_score)
 print("##" * 20)
 print(f"{"*"*13} CLASS REPORT {"*"*13}")
 print("##" * 20)
+
+heighest_student = records[0][1]
+lowest_student = records[0][1]
+
+heighest_student_name = records[0][0]
+lowest_student_name = records[0][0]
+
+student_that_pass = 0
+student_that_failed = 0
+
+position = 0
+
+first_fail_name = ""
+first_fail_position = 0
+
+for record in records:
+
+    if record[1] >= heighest_student:
+        heighest_student = record[1]
+        heighest_student_name = record[0]
+
+    if record[1] <= lowest_student:
+        lowest_student = record[1]
+        lowest_student_name = record[0]
+
+    if record[1] >= 50:
+        student_that_pass += 1
+    elif record[1] < 50:
+        student_that_failed += 1
+
+    if record[1] < 50 and first_fail_name == "":
+        first_fail_name = record[0]
+        first_fail_position = position
+
+    position += 1
+
+
+if fail_counter == 0:
+    print("All Student passes")
+
+if first_fail_name == "":
+    print("All students passed")
+else:
+    print(
+        f'First to fail: {first_fail_name} at position {first_fail_position}')
+
+
+total_student = student_that_pass + student_that_failed
+student_percentage_pass = (student_that_pass / total_student) * 100
+
+print(f'Top student:{heighest_student_name} {heighest_student}')
+print(f'Lowest student:{lowest_student_name} {lowest_student}')
+print(f'Passed: {student_that_pass}')
+print(f'Failed: {student_that_failed}')
+print(student_percentage_pass)
