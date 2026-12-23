@@ -12,3 +12,6 @@ transactions = [
     ["Fri", "withdraw", 2000],
     ["Sat", "withdraw", 500],
 ]
+
+for transaction in transactions:
+    pass
