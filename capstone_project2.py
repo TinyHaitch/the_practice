@@ -14,4 +14,3 @@ transactions = [
 ]
 
 for transaction in transactions:
-    pass
