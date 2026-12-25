@@ -13,4 +13,11 @@ transactions = [
     ["Sat", "withdraw", 500],
 ]
 
+total_deposit = 0
 for transaction in transactions:
+    ammount = transaction[1]
+    if ammount == "deposit":
+        print(transaction[2])
+        total_deposit += transaction[2]
+
+print(total_deposit)
