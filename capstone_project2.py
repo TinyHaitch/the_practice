@@ -19,6 +19,5 @@ for transaction in transactions:
     if ammount == "deposit":
         print(transaction[2], transaction[0])
         total_deposit += transaction[2]
-        # Getting
 
 print(total_deposit)
