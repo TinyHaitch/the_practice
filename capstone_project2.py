@@ -18,6 +18,8 @@ for transaction in transactions:
     ammount = transaction[1]
     if ammount == "deposit":
         print(transaction[2], transaction[0])
+        # ** this will not work **
+        total_deposit += transaction[2]
         total_deposit += transaction[2]
 
 print(total_deposit)
