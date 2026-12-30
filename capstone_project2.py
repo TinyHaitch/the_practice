@@ -16,13 +16,14 @@ transactions = [
 print("Starting Balance", start_balance)
 for transaction in transactions:
     operation = transaction[1]
-    if start_balance < transaction[2]:
-        print("Not enough fund to remove",
-              transaction[2], "from", start_balance)
-    elif operation == "deposit":
+    if operation == "deposit":
         print("added", transaction[2])
         start_balance += transaction[2]
         print("total:", start_balance)
+    if start_balance < transaction[2]:
+        print("Not enough fund to remove",
+              transaction[2], "from", start_balance)
+        # start_balance += transaction[2]
     elif operation == "withdraw":
         print("removed", transaction[2])
         start_balance -= transaction[2]
