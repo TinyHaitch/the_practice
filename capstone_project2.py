@@ -13,12 +13,19 @@ transactions = [
     ["Sat", "withdraw", 500],
 ]
 
-total_deposit = 0
+print("Starting Balance", start_balance)
 for transaction in transactions:
-    ammount = transaction[1]
-    if ammount == "deposit":
-        print(transaction[2], transaction[0])
-        # ** this will not work **
-        total_deposit += transaction[2]
+    operation = transaction[1]
+    if start_balance < transaction[2]:
+        print("Not enough fund to remove",
+              transaction[2], "from", start_balance)
+    elif operation == "deposit":
+        print("added", transaction[2])
+        start_balance += transaction[2]
+        print("total:", start_balance)
+    elif operation == "withdraw":
+        print("removed", transaction[2])
+        start_balance -= transaction[2]
+        print("total:", start_balance)
 
-print(total_deposit)
+print("final balance", start_balance)
