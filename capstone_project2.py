@@ -13,12 +13,14 @@ transactions = [
     ["Sat", "withdraw", 500],
 ]
 
+total_deposit = 0
 print("Starting Balance", start_balance)
 for transaction in transactions:
     operation = transaction[1]
     if operation == "deposit":
         print("added", transaction[2])
         start_balance += transaction[2]
+        total_deposit += transaction[2]
         print("total:", start_balance)
     if start_balance < transaction[2]:
         print("Not enough fund to remove",
@@ -30,3 +32,4 @@ for transaction in transactions:
         print("total:", start_balance)
 
 print("final balance", start_balance)
+print("total deposit:", total_deposit)
